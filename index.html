@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Roblox</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "HCo Gotham", "Gotham SSm", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #e9ecef;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: #191b1d;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 430px;
+    background-color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Robux Realistic Icon Helper */
+  .rbx-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .icon-btn {
+    font-size: 21px;
+    font-weight: 500;
+    color: #191b1d;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+  .icon-btn:active {
+    background: #f2f4f5;
+  }
+  .balance-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .balance-badge:active {
+    background: #f2f4f5;
+  }
+  .send-top-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f2f4f5;
+    border: 1px solid #e2e5e9;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #191b1d;
+    cursor: pointer;
+  }
+  .send-top-btn:active {
+    background-color: #e4e7eb;
+  }
+
+  /* Store List */
+  .store-list {
+    padding: 6px 16px;
+  }
+  .store-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f3f5;
+  }
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .for-you-tag {
+    font-size: 12px;
+    color: #65676b;
+    font-weight: 500;
+    margin-left: 2px;
+  }
+  .price-btn {
+    background-color: #f2f4f5;
+    color: #191b1d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 0;
+    width: 84px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .price-btn.highlight {
+    background-color: #0066ff;
+    color: #ffffff;
+  }
+
+  /* Promo Section */
+  .promo-section {
+    padding: 18px 16px 28px;
+  }
+  .promo-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .promo-card {
+    background-color: #f7f8fa;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .promo-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .promo-perks {
+    list-style: none;
+    font-size: 13.5px;
+    color: #4b4d50;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .promo-perks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .try-btn {
+    width: 100%;
+    padding: 11px;
+    background-color: #e5e7eb;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #191b1d;
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #ffffff;
+  }
+  .screen.active {
+    display: flex;
+  }
+
+  /* Send Screen */
+  .search-box-wrap {
+    padding: 16px 16px 8px;
+  }
+  .search-input-group {
+    display: flex;
+    align-items: center;
+    background: #f2f4f5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    gap: 8px;
+    border: 2px solid transparent;
+    transition: 0.15s;
+  }
+  .search-input-group:focus-within {
+    border-color: #0066ff;
+    background: #ffffff;
+  }
+  .search-input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    color: #191b1d;
+  }
+  .clear-input {
+    background: #c7cbcf;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+
+  /* Avatar Preview */
+  .user-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 14px;
+    padding: 0 16px;
+  }
+  .avatar-frame {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #dce6f5 0%, #eef2f7 100%);
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 2.5px solid #d8dee6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .display-username {
+    font-size: 17px;
+    font-weight: 800;
+    color: #191b1d;
+  }
+  .user-sub {
+    font-size: 12px;
+    color: #059669;
+    font-weight: 600;
+    margin-top: 2px;
+    height: 16px;
+  }
+
+  /* Amount Display & Presets */
+  .amount-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0 18px;
+    font-size: 40px;
+    font-weight: 800;
+  }
+  .amount-input {
+    border: none;
+    outline: none;
+    font-size: 40px;
+    font-weight: 800;
+    width: 148px;
+    text-align: left;
+    color: #191b1d;
+    background: transparent;
+  }
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 0 18px;
+    margin-bottom: 22px;
+  }
+  .preset-btn {
+    background: #f2f4f5;
+    border: 1.5px solid transparent;
+    border-radius: 9px;
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    color: #191b1d;
+  }
+  .preset-btn.selected {
+    border-color: #0066ff;
+    background: #eef5ff;
+    color: #0066ff;
+  }
+
+  /* Next Button */
+  .action-wrap {
+    padding: 0 18px;
+  }
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: #9ec5ff;
+    color: #ffffff;
+    cursor: not-allowed;
+    transition: 0.15s;
+  }
+  .next-btn.ready {
+    background-color: #0066ff;
+    cursor: pointer;
+  }
+  .next-btn.ready:active {
+    transform: scale(0.98);
+  }
+  .fee-note {
+    text-align: center;
+    font-size: 12px;
+    color: #65676b;
+    margin-top: 10px;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-overlay.show {
+    display: flex;
+  }
+  .modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    animation: popIn 0.18s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .modal-desc {
+    font-size: 14px;
+    color: #4b4d50;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .modal-btns {
+    display: flex;
+    gap: 10px;
+  }
+  .m-btn {
+    flex: 1;
+    padding: 11px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .m-cancel {
+    background: #f2f4f5;
+    color: #191b1d;
+  }
+  .m-confirm {
+    background: #0066ff;
+    color: #ffffff;
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: #10b981;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 14px;
+  }
+  .bal-edit-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #0066ff;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- SCREEN 1: ROBUX STORE -->
+  <div id="storeScreen" class="screen active">
+    <div class="header">
+      <div class="header-left">
+        <button class="icon-btn">✕</button>
+        <div class="balance-badge" onclick="openBalanceModal()" title="Tap to edit Robux balance">
+          <span class="rbx-wrap" data-size="20"></span>
+          <span id="mainBalanceText">750,000</span>
+        </div>
+      </div>
+      <button class="send-top-btn" onclick="goToSendScreen()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+        Send
+      </button>
+    </div>
+
+    <div class="store-list">
+      <div class="store-item">
+        <div class="item-left"><span class="rbx-wrap" data-size="19"></span><span>1,200</span></div>
+        <button class="price-btn">$14.99</button>
+      </div>
+      <div class="store-item">
+        <div class="item-left"><span class="rbx-wrap" data-size="19"></span><span>800</span></div>
+        <button class="price-btn">$9.99</button>
+      </div>
+      <div class="store-item">
+        <div class="item-left"><span class="rbx-wrap" data-size="19"></span><span>400 <span class="for-you-tag">• For you</span></span></div>
+        <button class="price-btn highlight">$4.99</button>
+      </div>
+      <div class="store-item">
+        <div class="item-left"><span class="rbx-wrap" data-size="19"></span><span>80</span></div>
+        <button class="price-btn">$0.99</button>
+      </div>
+      <div class="store-item">
+        <div class="item-left"><span class="rbx-wrap" data-size="19"></span><span>40</span></div>
+        <button class="price-btn">$0.49</button>
+      </div>
+    </div>
+
+    <div class="promo-section">
+      <div class="promo-title"><span class="rbx-wrap" data-size="20"></span><span>New on Roblox</span></div>
+      <div class="promo-card">
+        <div class="promo-header">
+          <span>Roblox Plus</span>
+          <span>$4.99</span>
+        </div>
+        <ul class="promo-perks">
+          <li>🏷️ Up to 20% off on items and avatars</li>
+          <li>🌐 Free private servers</li>
+          <li>⚡ Send Robux for free</li>
+          <li>🎨 Customize profile and app theme</li>
+        </ul>
+        <button class="try-btn">Try it for free</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SEND ROBUX -->
+  <div id="sendScreen" class="screen">
+    <div class="header">
+      <div class="header-left">
+        <button class="icon-btn" onclick="goToStoreScreen()">←</button>
+        <div style="display:flex; align-items:center; gap:7px; font-weight:800; font-size:17px;">
+          <span class="rbx-wrap" data-size="19"></span>
+          <span>Send Robux</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:15px;">
+        <span class="rbx-wrap" data-size="17"></span>
+        <span id="sendBalanceText">750,000</span>
+      </div>
+    </div>
+
+    <div class="search-box-wrap">
+      <div class="search-input-group">
+        <span style="color:#65676b;">🔍</span>
+        <input type="text" id="usernameInput" class="search-input" placeholder="Search Roblox username..." oninput="handleUsernameChange()">
+        <button id="clearUserBtn" class="clear-input" onclick="clearUsername()">✕</button>
+      </div>
+    </div>
+
+    <div class="user-preview">
+      <div class="avatar-frame">
+        <img id="avatarImg" src="" alt="Roblox Avatar">
+      </div>
+      <div id="previewUsername" class="display-username">Roblox Player</div>
+      <div id="userSub" class="user-sub"></div>
+    </div>
+
+    <div class="amount-display">
+      <span class="rbx-wrap" data-size="36"></span>
+      <input type="number" id="amountInput" class="amount-input" value="0" min="0" oninput="handleAmountInput()">
+    </div>
+
+    <div class="preset-row">
+      <button class="preset-btn" onclick="selectPreset(25, this)"><span class="rbx-wrap" data-size="14"></span>25</button>
+      <button class="preset-btn" onclick="selectPreset(50, this)"><span class="rbx-wrap" data-size="14"></span>50</button>
+      <button class="preset-btn" onclick="selectPreset(100, this)"><span class="rbx-wrap" data-size="14"></span>100</button>
+      <button class="preset-btn" onclick="selectPreset(200, this)"><span class="rbx-wrap" data-size="14"></span>200</button>
+    </div>
+
+    <div class="action-wrap">
+      <button id="nextBtn" class="next-btn" onclick="openConfirmModal()">Next</button>
+      <div class="fee-note">Robux are sent instantly with no fees</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-title">Confirm Robux Gift</div>
+    <div class="modal-desc" id="confirmText"></div>
+    <div class="modal-btns">
+      <button class="m-btn m-cancel" onclick="closeConfirmModal()">Cancel</button>
+      <button class="m-btn m-confirm" onclick="processSend()">Send Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="success-icon">✓</div>
+    <div class="modal-title">Robux Sent!</div>
+    <div class="modal-desc" id="successText"></div>
+    <button class="m-btn m-confirm" style="width:100%;" onclick="closeSuccessModal()">Done</button>
+  </div>
+</div>
+
+<!-- BALANCE EDIT MODAL -->
+<div id="balanceModal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-title">Set Stream Balance</div>
+    <div class="modal-desc">Enter Robux balance to show on screen:</div>
+    <input type="number" id="newBalanceInput" class="bal-edit-input" value="750000">
+    <div class="modal-btns">
+      <button class="m-btn m-cancel" onclick="closeBalanceModal()">Cancel</button>
+      <button class="m-btn m-confirm" onclick="saveNewBalance()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentBalance = 750000;
+
+  // Render realistic tilted 8-sided metallic Robux coin icon
+  function renderRobuxIcons() {
+    document.querySelectorAll('.rbx-wrap').forEach(el => {
+      const s = parseInt(el.dataset.size || '20', 10);
+      const uid = 'rbxGrad_' + Math.random().toString(36).slice(2, 8);
+      el.style.width = s + 'px';
+      el.style.height = s + 'px';
+      el.innerHTML = `
+        <svg width="${s}" height="${s}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${uid}" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#43474d"/>
+              <stop offset="50%" stop-color="#1d1f22"/>
+              <stop offset="100%" stop-color="#0b0c0e"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-14 50 50)">
+            <path d="M33 10 L67 10 L90 33 L90 67 L67 90 L33 90 L10 67 L10 33 Z" fill="url(#${uid})"/>
+            <path d="M35 16 L65 16 L84 35 L84 65 L65 84 L35 84 L16 65 L16 35 Z" fill="none" stroke="#6c727a" stroke-width="3.5" opacity="0.65"/>
+            <rect x="38" y="38" width="24" height="24" rx="3" fill="#ffffff"/>
+          </g>
+        </svg>
+      `;
+    });
+  }
+
+  // Generate Roblox-style blocky character SVG avatar based on username
+  function makeRobloxAvatarSVG(name) {
+    const clean = (name || 'Guest').trim();
+    let hash = 0;
+    for (let i = 0; i < clean.length; i++) {
+      hash = clean.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    const skinTones = ['#f6c89f', '#e5a976', '#c68652', '#8d5524', '#ffe0bd'];
+    const shirtColors = ['#0066ff', '#e11d48', '#16a34a', '#9333ea', '#ea580c', '#111827'];
+    const pantsColors = ['#1e293b', '#1d4ed8', '#374151', '#0f172a', '#4c1d95'];
+    const hairColors = ['#18181b', '#78350f', '#facc15', '#dc2626', '#38bdf8', '#f472b6'];
+    const bgColors = ['#dbeafe', '#e0e7ff', '#fce7f3', '#dcfce7', '#fef3c7'];
+
+    const skin = skinTones[Math.abs(hash) % skinTones.length];
+    const shirt = shirtColors[Math.abs(hash >> 3) % shirtColors.length];
+    const pants = pantsColors[Math.abs(hash >> 6) % pantsColors.length];
+    const hair = hairColors[Math.abs(hash >> 9) % hairColors.length];
+    const bg = bgColors[Math.abs(hash >> 12) % bgColors.length];
+    const hasCap = Math.abs(hash) % 2 === 0;
+
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="${bg}"/>
+        <circle cx="60" cy="60" r="52" fill="#ffffff" opacity="0.45"/>
+
+        <!-- Legs -->
+        <rect x="44" y="84" width="14" height="24" rx="3" fill="${pants}" stroke="#111827" stroke-width="2"/>
+        <rect x="62" y="84" width="14" height="24" rx="3" fill="${pants}" stroke="#111827" stroke-width="2"/>
+
+        <!-- Arms -->
+        <rect x="24" y="54" width="13" height="28" rx="4" fill="${skin}" stroke="#111827" stroke-width="2"/>
+        <rect x="83" y="54" width="13" height="28" rx="4" fill="${skin}" stroke="#111827" stroke-width="2"/>
+
+        <!-- Torso -->
+        <rect x="40" y="53" width="40" height="33" rx="4" fill="${shirt}" stroke="#111827" stroke-width="2.2"/>
+        <rect x="55" y="53" width="10" height="6" fill="#ffffff" opacity="0.25"/>
+
+        <!-- Blocky Roblox Head -->
+        <rect x="38" y="18" width="44" height="34" rx="10" fill="${skin}" stroke="#111827" stroke-width="2.4"/>
+
+        <!-- Hair / Cap -->
+        ${hasCap
+          ? `<path d="M36 27 Q60 9 84 27 Z" fill="${hair}" stroke="#111827" stroke-width="2"/>
+             <rect x="36" y="25" width="54" height="5" rx="2.5" fill="${hair}" stroke="#111827" stroke-width="1.8"/>`
+          : `<path d="M38 25 C38 12, 82 12, 82 25 L82 29 L38 29 Z" fill="${hair}" stroke="#111827" stroke-width="2"/>`
+        }
+
+        <!-- Classic Roblox Face -->
+        <ellipse cx="51" cy="36" rx="3.2" ry="4.5" fill="#111827"/>
+        <ellipse cx="69" cy="36" rx="3.2" ry="4.5" fill="#111827"/>
+        <circle cx="50" cy="34.5" r="1.2" fill="#ffffff"/>
+        <circle cx="68" cy="34.5" r="1.2" fill="#ffffff"/>
+        <path d="M51 44 Q60 49 69 44" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    `)}`;
+  }
+
+  function formatNum(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function updateBalanceUI() {
+    document.getElementById('mainBalanceText').innerText = formatNum(currentBalance);
+    document.getElementById('sendBalanceText').innerText = formatNum(currentBalance);
+  }
+
+  function goToSendScreen() {
+    document.getElementById('storeScreen').classList.remove('active');
+    document.getElementById('sendScreen').classList.add('active');
+  }
+
+  function goToStoreScreen() {
+    document.getElementById('sendScreen').classList.remove('active');
+    document.getElementById('storeScreen').classList.add('active');
+  }
+
+  function handleUsernameChange() {
+    const val = document.getElementById('usernameInput').value.trim();
+    const clearBtn = document.getElementById('clearUserBtn');
+    const previewName = document.getElementById('previewUsername');
+    const userSub = document.getElementById('userSub');
+    const avatar = document.getElementById('avatarImg');
+
+    if (val.length > 0) {
+      clearBtn.style.display = 'block';
+      previewName.innerText = val;
+      userSub.innerText = '● Roblox Avatar Ready';
+      avatar.src = makeRobloxAvatarSVG(val);
+    } else {
+      clearBtn.style.display = 'none';
+      previewName.innerText = 'Roblox Player';
+      userSub.innerText = '';
+      avatar.src = makeRobloxAvatarSVG('RobloxGuest');
+    }
+    checkReady();
+  }
+
+  function clearUsername() {
+    document.getElementById('usernameInput').value = '';
+    handleUsernameChange();
+  }
+
+  function selectPreset(amt, btn) {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('amountInput').value = amt;
+    checkReady();
+  }
+
+  function handleAmountInput() {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+    checkReady();
+  }
+
+  function checkReady() {
+    const user = document.getElementById('usernameInput').value.trim();
+    const amt = parseInt(document.getElementById('amountInput').value, 10) || 0;
+    const btn = document.getElementById('nextBtn');
+
+    if (user.length > 0 && amt > 0 && amt <= currentBalance) {
+      btn.classList.add('ready');
+    } else {
+      btn.classList.remove('ready');
+    }
+  }
+
+  function openConfirmModal() {
+    const btn = document.getElementById('nextBtn');
+    if (!btn.classList.contains('ready')) return;
+
+    const user = document.getElementById('usernameInput').value.trim();
+    const amt = parseInt(document.getElementById('amountInput').value, 10);
+
+    document.getElementById('confirmText').innerHTML = `Send <b>${formatNum(amt)} Robux</b> to <b>${user}</b>?`;
+    document.getElementById('confirmModal').classList.add('show');
+  }
+
+  function closeConfirmModal() {
+    document.getElementById('confirmModal').classList.remove('show');
+  }
+
+  function processSend() {
+    const user = document.getElementById('usernameInput').value.trim();
+    const amt = parseInt(document.getElementById('amountInput').value, 10);
+
+    closeConfirmModal();
+    currentBalance -= amt;
+    updateBalanceUI();
+
+    document.getElementById('successText').innerHTML = `<b>${formatNum(amt)} Robux</b> sent to <b>${user}</b>!`;
+    document.getElementById('successModal').classList.add('show');
+  }
+
+  function closeSuccessModal() {
+    document.getElementById('successModal').classList.remove('show');
+    document.getElementById('amountInput').value = '0';
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+    clearUsername();
+  }
+
+  function openBalanceModal() {
+    document.getElementById('newBalanceInput').value = currentBalance;
+    document.getElementById('balanceModal').classList.add('show');
+  }
+
+  function closeBalanceModal() {
+    document.getElementById('balanceModal').classList.remove('show');
+  }
+
+  function saveNewBalance() {
+    const val = parseInt(document.getElementById('newBalanceInput').value, 10);
+    if (!isNaN(val) && val >= 0) {
+      currentBalance = val;
+      updateBalanceUI();
+    }
+    closeBalanceModal();
+  }
+
+  // Init
+  renderRobuxIcons();
+  document.getElementById('avatarImg').src = makeRobloxAvatarSVG('RobloxGuest');
+</script>
+
+</body>
+</html>
