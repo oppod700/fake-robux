@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Roblox — Robux & Gift</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "HCo Gotham", "Gotham SSm", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #e6e9ee;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: #191b1d;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: 430px;
+    background-color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid #eceef2;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 20;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .x-btn {
+    font-size: 22px;
+    color: #65676b;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+  }
+  .bal-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .bal-pill:active {
+    background: #f2f4f5;
+  }
+  .send-btn-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f2f4f5;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #191b1d;
+    cursor: pointer;
+  }
+  .send-btn-top:active {
+    background-color: #e4e7eb;
+  }
+
+  /* Robux Packages List */
+  .content {
+    padding: 16px;
+  }
+  .page-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #111315;
+  }
+  .terms-note {
+    font-size: 12.5px;
+    color: #65676b;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .terms-note u {
+    text-decoration-color: #9ca3af;
+  }
+  .pkg-box {
+    background-color: #f7f8fa;
+    border-radius: 12px;
+    padding: 4px 14px;
+  }
+  .pkg-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eceef2;
+  }
+  .pkg-item:last-child {
+    border-bottom: none;
+  }
+  .pkg-amt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #191b1d;
+  }
+  .for-you-badge {
+    background-color: #e6e8ec;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .for-you-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #374151;
+  }
+  .buy-btn {
+    background-color: #e6e8ec;
+    color: #191b1d;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    width: 92px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .buy-btn.primary {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Bottom Sheet for Send Robux */
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 50;
+  }
+  .sheet-overlay.open {
+    display: flex;
+  }
+  .sheet-card {
+    width: 100%;
+    max-width: 430px;
+    height: 92vh;
+    background: #ffffff;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: upAnim 0.2s ease-out;
+  }
+  @keyframes upAnim {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .sheet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 12px;
+  }
+  .sheet-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .sheet-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sheet-bal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .icon-action {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #374151;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .search-area {
+    padding: 4px 16px 12px;
+  }
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f2f3f5;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .search-field input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 16px;
+    outline: none;
+    color: #191b1d;
+  }
+
+  .list-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 24px;
+  }
+  .list-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #191b1d;
+    margin: 6px 0 10px;
+  }
+  .user-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .user-row:active {
+    background: #f3f4f6;
+  }
+  .avatar-ring {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    flex-shrink: 0;
+    background: #f3f4f6;
+  }
+  .avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .user-label {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #191b1d;
+  }
+
+  /* Gift Amount View */
+  .gift-panel {
+    display: none;
+    flex-direction: column;
+    padding: 16px 20px 28px;
+    flex: 1;
+  }
+  .gift-panel.active {
+    display: flex;
+  }
+  .target-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .target-preview .avatar-ring {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 8px;
+  }
+  .amt-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0 18px;
+  }
+  .amt-row input {
+    width: 150px;
+    font-size: 38px;
+    font-weight: 800;
+    border: none;
+    outline: none;
+    color: #191b1d;
+    background: transparent;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .preset-btn {
+    background: #f2f3f5;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 10px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .preset-btn.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #2563eb;
+  }
+  .submit-gift-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #93c5fd;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: not-allowed;
+  }
+  .submit-gift-btn.ready {
+    background: #2563eb;
+    cursor: pointer;
+  }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-bg.open {
+    display: flex;
+  }
+  .modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 330px;
+    border-radius: 16px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .modal-text {
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .m-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .m-gray { background: #f2f3f5; color: #191b1d; }
+  .m-blue { background: #2563eb; color: #ffffff; }
+  .bal-input-box {
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ROBUX PACKAGES SCREEN -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="x-btn">✕</button>
+      <div class="bal-pill" onclick="openBalEditor()" title="Tap to change Robux balance">
+        <span class="rbx-coin" data-size="20"></span>
+        <span id="topBalText">750,000</span>
+      </div>
+    </div>
+    <button class="send-btn-top" onclick="openSendSheet()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+      Send
+    </button>
+  </div>
+
+  <div class="content">
+    <div class="page-title">Robux packages</div>
+    <div class="terms-note">
+      By purchasing Robux, you agree to our <u>Terms of Use</u>, including the arbitration clause and revocation policy.
+    </div>
+
+    <div class="pkg-box">
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>22,500</span></div><button class="buy-btn">$199.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>10,000</span></div><button class="buy-btn">$99.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>4,500</span></div><button class="buy-btn">$49.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>3,150</span></div><button class="buy-btn">$34.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>1,700</span></div><button class="buy-btn">$19.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>1,200</span></div><button class="buy-btn">$14.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>800</span></div><button class="buy-btn">$9.99</button></div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>400</span></div><button class="buy-btn">$4.99</button></div>
+      <div class="pkg-item">
+        <div class="pkg-amt">
+          <span class="rbx-coin" data-size="21"></span>
+          <span>80</span>
+          <span class="for-you-badge"><span class="for-you-dot"></span>For you</span>
+        </div>
+        <button class="buy-btn primary">$0.99</button>
+      </div>
+      <div class="pkg-item"><div class="pkg-amt"><span class="rbx-coin" data-size="21"></span><span>40</span></div><button class="buy-btn">$0.49</button></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SEND ROBUX SHEET -->
+<div id="sendSheet" class="sheet-overlay">
+  <div class="sheet-card">
+    <div class="sheet-top">
+      <div class="sheet-left">
+        <button id="backBtn" class="icon-action" style="display:none; padding-left:0;" onclick="showFriendStep()">←</button>
+        <span class="rbx-coin" data-size="20"></span>
+        <span>Send Robux</span>
+      </div>
+      <div class="sheet-right">
+        <div class="sheet-bal">
+          <span class="rbx-coin" data-size="17"></span>
+          <span id="sheetBalText">750,000</span>
+        </div>
+        <button class="icon-action" onclick="closeSendSheet()">✕</button>
+      </div>
+    </div>
+
+    <div id="friendStep" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="search-area">
+        <div class="search-field">
+          <span style="color:#65676b; font-size:15px;">🔍</span>
+          <input type="text" id="searchBox" placeholder="Search" oninput="renderUsers()">
+        </div>
+      </div>
+
+      <div class="list-area">
+        <div id="listHeader" class="list-title">My friends (67)</div>
+        <div id="usersList"></div>
+      </div>
+    </div>
+
+    <div id="giftStep" class="gift-panel">
+      <div class="target-preview">
+        <div class="avatar-ring">
+          <img id="targetAvatar" src="" alt="Avatar">
+        </div>
+        <div id="targetName" style="font-size:17px; font-weight:800;"></div>
+      </div>
+
+      <div class="amt-row">
+        <span class="rbx-coin" data-size="36"></span>
+        <input type="number" id="giftAmtInput" value="0" min="0" oninput="validateGift()">
+      </div>
+
+      <div class="preset-grid">
+        <button class="preset-btn" onclick="setPreset(25, this)"><span class="rbx-coin" data-size="14"></span>25</button>
+        <button class="preset-btn" onclick="setPreset(50, this)"><span class="rbx-coin" data-size="14"></span>50</button>
+        <button class="preset-btn" onclick="setPreset(100, this)"><span class="rbx-coin" data-size="14"></span>100</button>
+        <button class="preset-btn" onclick="setPreset(200, this)"><span class="rbx-coin" data-size="14"></span>200</button>
+      </div>
+
+      <button id="sendFinalBtn" class="submit-gift-btn" onclick="confirmGift()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG MODAL -->
+<div id="dialogModal" class="modal-bg">
+  <div class="modal-box">
+    <div id="dTitle" class="modal-title"></div>
+    <div id="dText" class="modal-text"></div>
+    <div id="dBtns" class="modal-actions"></div>
+  </div>
+</div>
+
+<!-- BALANCE EDITOR MODAL -->
+<div id="balModal" class="modal-bg">
+  <div class="modal-box">
+    <div class="modal-title">Set Balance</div>
+    <div class="modal-text">Enter Robux balance:</div>
+    <input type="number" id="balField" class="bal-input-box" value="750000">
+    <div class="modal-actions">
+      <button class="m-btn m-gray" onclick="closeBalEditor()">Cancel</button>
+      <button class="m-btn m-blue" onclick="applyBalance()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let robuxBal = 750000;
+  let selectedPlayer = '';
+
+  const sampleFriends = [
+    { name: 'iyGllaB', mode: 'void' },
+    { name: 'Look', mode: 'horns' },
+    { name: 'pharrayzay1', mode: 'emo' },
+    { name: 'shadow2024099', mode: 'brownhair' },
+    { name: '15fuijokj6gi', mode: 'bandana' },
+    { name: 'AFtheBacon', mode: 'bacon' },
+    { name: 'bonmm120', mode: 'cap' },
+    { name: 'ASTRO_A4HIL', mode: 'clean' }
+  ];
+
+  function renderCoins() {
+    document.querySelectorAll('.rbx-coin').forEach(el => {
+      const s = parseInt(el.dataset.size || '20', 10);
+      const id = 'c_' + Math.random().toString(36).slice(2, 8);
+      el.style.display = 'inline-flex';
+      el.style.width = s + 'px';
+      el.style.height = s + 'px';
+      el.style.flexShrink = '0';
+      el.innerHTML = `
+        <svg width="${s}" height="${s}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${id}" x1="12%" y1="8%" x2="88%" y2="92%">
+              <stop offset="0%" stop-color="#45494f"/>
+              <stop offset="55%" stop-color="#1e2024"/>
+              <stop offset="100%" stop-color="#0b0c0e"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-14 50 50)">
+            <path d="M33 10 L67 10 L90 33 L90 67 L67 90 L33 90 L10 67 L10 33 Z" fill="url(#${id})"/>
+            <path d="M35 16 L65 16 L84 35 L84 65 L65 84 L35 84 L16 65 L16 35 Z" fill="none" stroke="#717780" stroke-width="3.2" opacity="0.6"/>
+            <rect x="38" y="38" width="24" height="24" rx="2.5" fill="#ffffff"/>
+          </g>
+        </svg>
+      `;
+    });
+  }
+
+  function buildAvatar(username, mode) {
+    const clean = (username || 'Player').trim();
+    let h = 0;
+    for (let i = 0; i < clean.length; i++) h = clean.charCodeAt(i) + ((h << 5) - h);
+    const n = Math.abs(h);
+
+    if (mode === 'void') {
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#07080a"/></svg>`)}`;
+    }
+
+    const skins = ['#f8f9fa', '#f3c69f', '#e5a673', '#c6824e', '#8d5524', '#69727c'];
+    const hairs = ['#18181b', '#5c3419', '#854d27', '#facc15', '#dc2626', '#334155'];
+    const bgs = ['#eef2f6', '#e2e8f0', '#dbeafe', '#f1f5f9', '#e5e7eb'];
+
+    const skin = skins[n % skins.length];
+    const hair = hairs[(n >> 3) % hairs.length];
+    const bg = bgs[(n >> 6) % bgs.length];
+
+    let hat = '';
+    let face = `
+      <ellipse cx="49" cy="62" rx="3.8" ry="5.5" fill="#111827"/>
+      <ellipse cx="71" cy="62" rx="3.8" ry="5.5" fill="#111827"/>
+      <path d="M51 75 Q60 80 69 75" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    `;
+
+    if (mode === 'horns') {
+      hat = `
+        <path d="M31 44 Q20 22 36 16 Q37 32 42 42 Z" fill="#111827"/>
+        <path d="M89 44 Q100 22 84 16 Q83 32 78 42 Z" fill="#111827"/>
+        <path d="M36 45 Q60 26 84 45 L84 52 L36 52 Z" fill="#1f2937"/>
+      `;
+    } else if (mode === 'emo') {
+      hat = `<path d="M32 54 C30 22, 90 22, 88 54 C82 40, 72 38, 66 56 C61 40, 48 40, 32 54 Z" fill="#18181b"/>`;
+      face = `
+        <circle cx="49" cy="63" r="4" fill="#facc15"/>
+        <circle cx="71" cy="63" r="4" fill="#facc15"/>
+        <path d="M52 76 L68 76" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+    } else if (mode === 'bacon') {
+      hat = `<path d="M34 52 C28 32, 46 20, 62 24 C78 18, 94 30, 86 52 C80 42, 72 44, 66 50 C58 42, 46 42, 34 52 Z" fill="#7c3f1d"/>`;
+      face = `
+        <circle cx="49" cy="63" r="3.5" fill="#111827"/>
+        <circle cx="71" cy="63" r="3.5" fill="#111827"/>
+        <path d="M47 73 Q60 82 73 73" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+      `;
+    } else if (mode === 'cap') {
+      hat = `
+        <path d="M35 48 C35 24, 85 24, 85 48 Z" fill="#111827"/>
+        <path d="M35 46 L94 46 Q96 50 86 51 L35 51 Z" fill="#111827"/>
+      `;
+    } else {
+      hat = `<path d="M35 49 C35 25, 85 25, 85 49 C80 39, 40 39, 35 49 Z" fill="${hair}"/>`;
+    }
+
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="${bg}"/>
+        <path d="M22 120 C24 94, 96 94, 98 120 Z" fill="#1f2937"/>
+        <rect x="36" y="38" width="48" height="50" rx="14" fill="${skin}" stroke="#d1d5db" stroke-width="1.5"/>
+        ${face}
+        ${hat}
+      </svg>
+    `)}`;
+  }
+
+  function commaNum(v) {
+    return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function refreshBalances() {
+    document.getElementById('topBalText').innerText = commaNum(robuxBal);
+    document.getElementById('sheetBalText').innerText = commaNum(robuxBal);
+  }
+
+  function openSendSheet() {
+    document.getElementById('searchBox').value = '';
+    showFriendStep();
+    renderUsers();
+    document.getElementById('sendSheet').classList.add('open');
+  }
+
+  function closeSendSheet() {
+    document.getElementById('sendSheet').classList.remove('open');
+  }
+
+  function renderUsers() {
+    const raw = document.getElementById('searchBox').value.trim();
+    const low = raw.toLowerCase();
+    const list = document.getElementById('usersList');
+    const title = document.getElementById('listHeader');
+    list.innerHTML = '';
+
+    if (!raw) {
+      title.innerText = 'My friends (67)';
+      sampleFriends.forEach(f => list.appendChild(makeRow(f.name, buildAvatar(f.name, f.mode))));
+      return;
+    }
+
+    title.innerText = 'Search results';
+    const matches = sampleFriends.filter(f => f.name.toLowerCase().includes(low));
+    const exact = matches.some(f => f.name.toLowerCase() === low);
+
+    if (!exact) {
+      list.appendChild(makeRow(raw, buildAvatar(raw, 'custom')));
+    }
+    matches.forEach(f => list.appendChild(makeRow(f.name, buildAvatar(f.name, f.mode))));
+  }
+
+  function makeRow(name, avatarSrc) {
+    const div = document.createElement('div');
+    div.className = 'user-row';
+    div.onclick = () => openGiftStep(name, avatarSrc);
+    div.innerHTML = `
+      <div class="avatar-ring"><img src="${avatarSrc}" alt="${name}"></div>
+      <div class="user-label">${name}</div>
+    `;
+    return div;
+  }
+
+  function openGiftStep(name, avatarSrc) {
+    selectedPlayer = name;
+    document.getElementById('targetName').innerText = name;
+    document.getElementById('targetAvatar').src = avatarSrc;
+    document.getElementById('giftAmtInput').value = '0';
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+    validateGift();
+
+    document.getElementById('friendStep').style.display = 'none';
+    document.getElementById('giftStep').classList.add('active');
+    document.getElementById('backBtn').style.display = 'inline-block';
+  }
+
+  function showFriendStep() {
+    document.getElementById('giftStep').classList.remove('active');
+    document.getElementById('friendStep').style.display = 'flex';
+    document.getElementById('backBtn').style.display = 'none';
+  }
+
+  function setPreset(val, btn) {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('giftAmtInput').value = val;
+    validateGift();
+  }
+
+  function validateGift() {
+    const amt = parseInt(document.getElementById('giftAmtInput').value, 10) || 0;
+    const btn = document.getElementById('sendFinalBtn');
+    if (amt > 0 && amt <= robuxBal) {
+      btn.classList.add('ready');
+    } else {
+      btn.classList.remove('ready');
+    }
+  }
+
+  function confirmGift() {
+    const btn = document.getElementById('sendFinalBtn');
+    if (!btn.classList.contains('ready')) return;
+    const amt = parseInt(document.getElementById('giftAmtInput').value, 10);
+
+    document.getElementById('dTitle').innerText = 'Confirm Robux Gift';
+    document.getElementById('dText').innerHTML = `Send <b>${commaNum(amt)} Robux</b> to <b>${selectedPlayer}</b>?`;
+    document.getElementById('dBtns').innerHTML = `
+      <button class="m-btn m-gray" onclick="closeDialog()">Cancel</button>
+      <button class="m-btn m-blue" onclick="finishGift(${amt})">Send</button>
+    `;
+    document.getElementById('dialogModal').classList.add('open');
+  }
+
+  function finishGift(amt) {
+    robuxBal -= amt;
+    refreshBalances();
+    document.getElementById('dTitle').innerText = 'Robux Sent!';
+    document.getElementById('dText').innerHTML = `Sent <b>${commaNum(amt)} Robux</b> to <b>${selectedPlayer}</b>.`;
+    document.getElementById('dBtns').innerHTML = `
+      <button class="m-btn m-blue" onclick="closeDialog(); showFriendStep();">Done</button>
+    `;
+  }
+
+  function closeDialog() {
+    document.getElementById('dialogModal').classList.remove('open');
+  }
+
+  function openBalEditor() {
+    document.getElementById('balField').value = robuxBal;
+    document.getElementById('balModal').classList.add('open');
+  }
+
+  function closeBalEditor() {
+    document.getElementById('balModal').classList.remove('open');
+  }
+
+  function applyBalance() {
+    const val = parseInt(document.getElementById('balField').value, 10);
+    if (!isNaN(val) && val >= 0) {
+      robuxBal = val;
+      refreshBalances();
+    }
+    closeBalEditor();
+  }
+
+  renderCoins();
+</script>
+
+</body>
+</html>
